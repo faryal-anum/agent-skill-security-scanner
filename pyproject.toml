@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-skill-security-scanner"
+version = "1.0.0"
+description = "Offline deterministic security scanner for AI agent skill files: prompt injection, dangerous shell, credential access, exfiltration and permission overreach checks for SKILL.md instruction packs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Faryal Anum" }]
+keywords = [
+    "ai-agent-safety",
+    "prompt-injection",
+    "agent-skills",
+    "skill-md",
+    "llm-security",
+    "static-analysis",
+    "security-scanner",
+    "sarif",
+    "software-testing",
+    "trustworthy-ai",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.scripts]
+skill-scan = "agent_skill_security_scanner.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/faryal-anum/agent-skill-security-scanner"
+Repository = "https://github.com/faryal-anum/agent-skill-security-scanner"
+Issues = "https://github.com/faryal-anum/agent-skill-security-scanner/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
