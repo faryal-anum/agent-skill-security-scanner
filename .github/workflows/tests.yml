@@ -1,0 +1,31 @@
+# CI template for agent-skill-security-scanner.
+# During repository setup this file is uploaded last, as
+# .github/workflows/tests.yml, after code and tests are already in place,
+# so the first CI run executes against the complete repository.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: Scan the safe example (must score 100)
+        run: PYTHONPATH=src python -m agent_skill_security_scanner scan examples/safe-skill/SKILL.md
+      - name: Run the synthetic demo
+        run: python examples/scan_demo.py
